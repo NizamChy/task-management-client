@@ -1,4 +1,4 @@
-import { CircleUserRound, Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import {
@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/features/auth/useAuth";
 import { cn } from "@/lib/utils";
+import { AccountPhoto } from "./AccountPhoto";
 
 interface NavbarProps {
   dark: boolean;
@@ -61,7 +62,7 @@ export const Navbar = ({ dark, onToggleTheme }: NavbarProps) => {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" aria-label="Account menu">
-                  <CircleUserRound className="h-6 w-6" aria-hidden="true" />
+                  <AccountPhoto url={user.photoURL} />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-64">
